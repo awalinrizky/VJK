@@ -1,0 +1,12 @@
+from flask import Flask
+import redis
+
+app = Flask(__name__)
+r = redis.Redis(host='redis', port=6379)
+
+@app.route('/')
+def home():
+    count = r.incr('counter')
+    return f"Hello! Visitor count: {count}"
+
+app.run(host='0.0.0.0', port=5000)
